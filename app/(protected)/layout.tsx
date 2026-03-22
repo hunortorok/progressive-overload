@@ -1,0 +1,26 @@
+import { Spinner } from "@/components/ui/spinner";
+import { getUserOrRedirect } from "@/lib/auth/getUserOrRedirect";
+import { Suspense } from "react";
+
+async function AuthGuard({ children }: { children: React.ReactNode }) {
+  await getUserOrRedirect();
+  return <>{children}</>;
+}
+
+export default function ProtectedLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div>
+          <Spinner /> Loading...
+        </div>
+      }
+    >
+      <AuthGuard>{children}</AuthGuard>
+    </Suspense>
+  );
+}

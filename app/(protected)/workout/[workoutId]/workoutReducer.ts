@@ -1,0 +1,70 @@
+import { WorkoutState, WorkoutAction } from "./types";
+
+export const initialState: WorkoutState = {
+  name: "",
+  date: "",
+  exercises: [],
+};
+
+export function workoutReducer(
+  state: WorkoutState,
+  action: WorkoutAction,
+): WorkoutState {
+  switch (action.type) {
+    case "SET_NAME":
+      return { ...state, name: action.value };
+
+    case "SET_DATE":
+      return { ...state, date: action.value };
+
+    case "ADD_EXERCISE":
+      return {
+        ...state,
+        exercises: [
+          ...state.exercises,
+          {
+            id: crypto.randomUUID(),
+            name: "",
+            sets: [{ reps: 0, weight: 0 }],
+          },
+        ],
+      };
+
+    case "UPDATE_EXERCISE_NAME":
+      return {
+        ...state,
+        exercises: state.exercises.map((ex) =>
+          ex.id === action.exerciseId ? { ...ex, name: action.value } : ex,
+        ),
+      };
+
+    case "ADD_SET":
+      return {
+        ...state,
+        exercises: state.exercises.map((ex) =>
+          ex.id === action.exerciseId
+            ? { ...ex, sets: [...ex.sets, { reps: 0, weight: 0 }] }
+            : ex,
+        ),
+      };
+
+    case "UPDATE_SET":
+      return {
+        ...state,
+        exercises: state.exercises.map((ex) => {
+          if (ex.id !== action.exerciseId) return ex;
+
+          const updatedSets = ex.sets.map((set, i) =>
+            i === action.setIndex
+              ? { ...set, [action.field]: action.value }
+              : set,
+          );
+
+          return { ...ex, sets: updatedSets };
+        }),
+      };
+
+    default:
+      return state;
+  }
+}
