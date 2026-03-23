@@ -1,4 +1,5 @@
 export type Set = {
+  id: string;
   reps: number;
   weight: number;
 };
@@ -6,13 +7,13 @@ export type Set = {
 export type Exercise = {
   id: string;
   name: string;
-  sets: Set[];
+  exercise_sets: Set[];
 };
 
 export type WorkoutState = {
   name: string;
   date: string;
-  exercises: Exercise[];
+  workout_exercises: Exercise[];
 };
 
 export type WorkoutAction =

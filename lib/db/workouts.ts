@@ -1,3 +1,4 @@
+import { WorkoutState } from "@/app/(protected)/workout/[workoutId]/types";
 import getAuthUser from "../auth/getAuthUser";
 
 export type WorkoutData = {
@@ -22,17 +23,73 @@ export async function createWorkout() {
   return data;
 }
 
-export async function getWorkout(workoutId: string) {
+export async function getWorkoutById(workoutId: string) {
   const { supabase, user } = await getAuthUser();
 
-  const { data, error } = await supabase
+  const { data: workoutData, error } = await supabase
     .from("workouts")
-    .select()
+    .select(
+      `
+      id,
+      name,
+      date,
+      workout_exercises (
+        id,
+        name,
+        exercise_sets (
+          id,
+          reps,
+          weight
+        )
+      )
+    `,
+    )
     .eq("id", workoutId)
     .eq("user_id", user.id)
     .single();
 
-  if (error) throw error;
+  if (error) {
+    console.error("Supabase error:", error);
+  }
 
-  return data;
+  return workoutData;
+}
+
+export async function saveWorkout(workoutId: string, state: WorkoutState) {
+  const { supabase } = await getAuthUser();
+
+  try {
+    // Upsert workout
+    await supabase
+      .from("workouts")
+      .upsert({ id: workoutId, name: state.name, date: state.date });
+
+    // Batch upsert exercises
+    const exercisesToUpsert = state.workout_exercises.map((ex) => ({
+      id: ex.id,
+      workout_id: workoutId,
+      name: ex.name,
+    }));
+
+    await supabase.from("workout_exercises").upsert(exercisesToUpsert);
+
+    // Batch upsert sets
+    const setsToUpsert = state.workout_exercises.flatMap((ex) =>
+      ex.exercise_sets.map((s) => ({
+        id: s.id,
+        exercise_id: ex.id,
+        reps: s.reps,
+        weight: s.weight,
+      })),
+    );
+
+    if (setsToUpsert.length > 0) {
+      await supabase.from("exercise_sets").upsert(setsToUpsert);
+    }
+
+    return { success: true };
+  } catch (error) {
+    console.error("Server autosave error:", error);
+    return { success: false, error };
+  }
 }
