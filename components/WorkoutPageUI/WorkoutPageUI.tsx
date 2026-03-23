@@ -1,13 +1,15 @@
 import WorkoutForm from "@/app/(protected)/workout/[workoutId]/_components/WorkoutForm";
-import { WorkoutData } from "@/lib/db/workouts";
 export default async function WorkoutPageUI({
   workoutData,
+  workoutId,
 }: {
-  workoutData: WorkoutData;
+  workoutData: any;
+  workoutId: string;
 }) {
+  console.log("Workout data in UI:", workoutData);
   return (
     <div>
-      <WorkoutForm />
+      <WorkoutForm initialData={workoutData} workoutId={workoutId} />
     </div>
   );
 }

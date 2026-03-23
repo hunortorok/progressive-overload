@@ -3,7 +3,7 @@ import { WorkoutState, WorkoutAction } from "./types";
 export const initialState: WorkoutState = {
   name: "",
   date: "",
-  exercises: [],
+  workout_exercises: [],
 };
 
 export function workoutReducer(
@@ -20,12 +20,12 @@ export function workoutReducer(
     case "ADD_EXERCISE":
       return {
         ...state,
-        exercises: [
-          ...state.exercises,
+        workout_exercises: [
+          ...state.workout_exercises,
           {
             id: crypto.randomUUID(),
             name: "",
-            sets: [{ reps: 0, weight: 0 }],
+            exercise_sets: [{ id: crypto.randomUUID(), reps: 0, weight: 0 }],
           },
         ],
       };
@@ -33,7 +33,7 @@ export function workoutReducer(
     case "UPDATE_EXERCISE_NAME":
       return {
         ...state,
-        exercises: state.exercises.map((ex) =>
+        workout_exercises: state.workout_exercises.map((ex) =>
           ex.id === action.exerciseId ? { ...ex, name: action.value } : ex,
         ),
       };
@@ -41,9 +41,15 @@ export function workoutReducer(
     case "ADD_SET":
       return {
         ...state,
-        exercises: state.exercises.map((ex) =>
+        workout_exercises: state.workout_exercises.map((ex) =>
           ex.id === action.exerciseId
-            ? { ...ex, sets: [...ex.sets, { reps: 0, weight: 0 }] }
+            ? {
+                ...ex,
+                exercise_sets: [
+                  ...ex.exercise_sets,
+                  { id: crypto.randomUUID(), reps: 0, weight: 0 },
+                ],
+              }
             : ex,
         ),
       };
@@ -51,16 +57,16 @@ export function workoutReducer(
     case "UPDATE_SET":
       return {
         ...state,
-        exercises: state.exercises.map((ex) => {
+        workout_exercises: state.workout_exercises.map((ex) => {
           if (ex.id !== action.exerciseId) return ex;
 
-          const updatedSets = ex.sets.map((set, i) =>
+          const updatedSets = ex.exercise_sets.map((set, i) =>
             i === action.setIndex
               ? { ...set, [action.field]: action.value }
               : set,
           );
 
-          return { ...ex, sets: updatedSets };
+          return { ...ex, exercise_sets: updatedSets };
         }),
       };
 
