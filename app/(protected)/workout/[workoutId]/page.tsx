@@ -1,4 +1,4 @@
-import WorkoutPageUI from "@/components/WorkoutPageUI/WorkoutPageUI";
+import WorkoutPageUI from "@/app/(protected)/workout/[workoutId]/_components/WorkoutPageUI";
 import { getWorkoutById } from "@/lib/db/workouts";
 
 export default async function WorkoutPage({

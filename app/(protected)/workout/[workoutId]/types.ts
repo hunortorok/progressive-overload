@@ -2,6 +2,7 @@ export type Set = {
   id: string;
   reps: number;
   weight: number;
+  unit: "Kg" | "Lbs" | "Bodyweight";
 };
 
 export type Exercise = {
@@ -28,4 +29,6 @@ export type WorkoutAction =
       setIndex: number;
       field: "reps" | "weight";
       value: number;
-    };
+    }
+  | { type: "DELETE_EXERCISE"; exerciseId: string }
+  | { type: "DELETE_SET"; exerciseId: string; setId: string };

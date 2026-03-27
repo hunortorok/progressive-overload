@@ -24,7 +24,7 @@ export async function createWorkout() {
 }
 
 export async function getWorkoutById(workoutId: string) {
-  const { supabase, user } = await getAuthUser();
+  const { supabase } = await getAuthUser();
 
   const { data: workoutData, error } = await supabase
     .from("workouts")
@@ -45,7 +45,6 @@ export async function getWorkoutById(workoutId: string) {
     `,
     )
     .eq("id", workoutId)
-    .eq("user_id", user.id)
     .single();
 
   if (error) {
@@ -92,4 +91,89 @@ export async function saveWorkout(workoutId: string, state: WorkoutState) {
     console.error("Server autosave error:", error);
     return { success: false, error };
   }
+}
+
+export async function saveWorkoutMeta(workoutId: string, state: WorkoutState) {
+  const { supabase } = await getAuthUser();
+
+  if (!state.name && !state.date) return; // nothing to save
+
+  const { error } = await supabase
+    .from("workouts")
+    .update({ name: state.name, date: state.date })
+    .eq("id", workoutId);
+
+  if (error) console.error("Error saving workout meta:", error);
+}
+
+// Save exercises + sets (upsert is fine)
+export async function saveWorkoutExercises(
+  workoutId: string,
+  state: WorkoutState,
+) {
+  const { supabase } = await getAuthUser();
+
+  const exercisesToUpsert = state.workout_exercises.map((ex) => ({
+    id: ex.id,
+    workout_id: workoutId,
+    name: ex.name,
+  }));
+
+  if (exercisesToUpsert.length > 0) {
+    const { error } = await supabase
+      .from("workout_exercises")
+      .upsert(exercisesToUpsert);
+    if (error) console.error("Error saving exercises:", error);
+  }
+
+  const setsToUpsert = state.workout_exercises.flatMap((ex) =>
+    ex.exercise_sets.map((s) => ({
+      id: s.id,
+      exercise_id: ex.id,
+      reps: s.reps,
+      weight: s.weight,
+    })),
+  );
+
+  if (setsToUpsert.length > 0) {
+    const { error } = await supabase.from("exercise_sets").upsert(setsToUpsert);
+    if (error) console.error("Error saving sets:", error);
+  }
+}
+
+export async function deleteWorkout(workoutId: string) {
+  const { supabase } = await getAuthUser();
+
+  const { error } = await supabase
+    .from("workouts")
+    .delete()
+    .eq("id", workoutId);
+
+  if (error) {
+    console.error("Error deleting workout:", error);
+  } else {
+    console.log("Workout deleted");
+  }
+}
+
+export async function deleteExercise(exerciseId: string) {
+  const { supabase } = await getAuthUser();
+  const { error } = await supabase
+    .from("workout_exercises")
+    .delete()
+    .eq("id", exerciseId);
+
+  if (error) console.error("Error deleting exercise:", error);
+  else console.log("Exercise deleted");
+}
+
+export async function deleteSet(setId: string) {
+  const { supabase } = await getAuthUser();
+  const { error } = await supabase
+    .from("exercise_sets")
+    .delete()
+    .eq("id", setId);
+
+  if (error) console.error("Error deleting set:", error);
+  else console.log("Set deleted");
 }
