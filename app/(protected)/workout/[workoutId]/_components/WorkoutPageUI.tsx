@@ -8,7 +8,7 @@ export default async function WorkoutPageUI({
 }) {
   console.log("Workout data in UI:", workoutData);
   return (
-    <div>
+    <div className="flex flex-col w-full items-center">
       <WorkoutForm initialData={workoutData} workoutId={workoutId} />
     </div>
   );

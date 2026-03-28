@@ -25,7 +25,9 @@ export function workoutReducer(
           {
             id: crypto.randomUUID(),
             name: "",
-            exercise_sets: [{ id: crypto.randomUUID(), reps: 0, weight: 0 }],
+            exercise_sets: [
+              { id: crypto.randomUUID(), reps: 0, weight: 0, unit: "Kg" },
+            ],
           },
         ],
       };
@@ -47,7 +49,7 @@ export function workoutReducer(
                 ...ex,
                 exercise_sets: [
                   ...ex.exercise_sets,
-                  { id: crypto.randomUUID(), reps: 0, weight: 0 },
+                  { id: crypto.randomUUID(), reps: 0, weight: 0, unit: "Kg" },
                 ],
               }
             : ex,
@@ -68,6 +70,23 @@ export function workoutReducer(
 
           return { ...ex, exercise_sets: updatedSets };
         }),
+      };
+
+    case "DELETE_EXERCISE":
+      return {
+        ...state,
+        workout_exercises: state.workout_exercises.filter(
+          (e) => e.id !== action.exerciseId,
+        ),
+      };
+
+    case "DELETE_SET":
+      return {
+        ...state,
+        workout_exercises: state.workout_exercises.map((ex) => ({
+          ...ex,
+          exercise_sets: ex.exercise_sets.filter((s) => s.id !== action.setId),
+        })),
       };
 
     default:
