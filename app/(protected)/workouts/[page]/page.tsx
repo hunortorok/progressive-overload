@@ -1,0 +1,28 @@
+import { WorkoutList } from "./WorkoutsList";
+import { getWorkoutsPageAction } from "@/lib/actions/getWorkoutsPageAction";
+
+export default async function WorkoutsPage({
+  params,
+}: {
+  params: { page: string };
+}) {
+  const { page } = await params;
+  const pageNum = parseInt(page, 10) || 1;
+  const pageSize = 10;
+
+  const { workouts, totalPages } = await getWorkoutsPageAction(
+    pageNum,
+    pageSize,
+  );
+
+  return (
+    <div className="space-y-4">
+      <WorkoutList
+        initialWorkouts={workouts}
+        initialPage={pageNum}
+        totalPages={totalPages}
+        pageSize={pageSize}
+      />
+    </div>
+  );
+}
