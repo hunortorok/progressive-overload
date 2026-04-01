@@ -1,6 +1,6 @@
 import { ChartLineDefault } from "@/components/charts/ChartLineDefault";
 import StartWorkoutButton from "@/components/start-workout-button";
-import { WorkoutList } from "@/components/WorkoutList";
+import { WorkoutList } from "@/app/(protected)/workouts/[page]/WorkoutsList";
 import { InfoIcon } from "lucide-react";
 
 export default function ProtectedPage() {
@@ -13,7 +13,7 @@ export default function ProtectedPage() {
           user
         </div>
         <ChartLineDefault />
-        <WorkoutList />
+        {/* <WorkoutList /> */}
         <StartWorkoutButton />
       </div>
     </div>

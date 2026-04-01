@@ -55,6 +55,30 @@ export async function getWorkoutById(workoutId: string) {
   return workoutData;
 }
 
+export async function getWorkoutsPage(page: number = 1, pageSize: number = 10) {
+  const from = (page - 1) * pageSize;
+  const to = page * pageSize - 1;
+  const { supabase } = await getAuthUser();
+
+  const { data, error, count } = await supabase
+    .from("workouts")
+    .select("*", { count: "exact" })
+    .order("created_at", { ascending: false })
+    .range(from, to);
+
+  if (error) {
+    console.error("Error fetching workouts:", error);
+  }
+
+  return {
+    workouts: data || [],
+    total: count || 0,
+    page,
+    pageSize,
+    totalPages: Math.ceil((count || 0) / pageSize),
+  };
+}
+
 export async function saveWorkout(workoutId: string, state: WorkoutState) {
   const { supabase } = await getAuthUser();
 
