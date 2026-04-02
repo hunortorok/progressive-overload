@@ -70,7 +70,6 @@ export default function WorkoutForm({
     if (!state.name || !state.date) return;
 
     const timeout = setTimeout(() => {
-      // saveWorkoutAction(workoutId, state);
       if (dirty.meta) {
         saveWorkoutMetaAction(workoutId, state);
         setDirty((prev) => ({ ...prev, meta: false }));
