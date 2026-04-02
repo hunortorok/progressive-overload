@@ -1,6 +1,6 @@
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useMemo } from "react";
 import SetRow from "./SetRow";
-import { Exercise, WorkoutAction } from "../types";
+import { WorkoutExercise, WorkoutAction } from "../types";
 import { Dirty } from "./WorkoutForm";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
 import {
@@ -17,10 +17,13 @@ export default function ExerciseItem({
   dispatch,
   setDirty,
 }: {
-  exercise: Exercise;
+  exercise: WorkoutExercise;
   dispatch: Dispatch<WorkoutAction>;
   setDirty: Dispatch<SetStateAction<Dirty>>;
 }) {
+  const sortedSets = useMemo(() => {
+    return [...exercise.exercise_sets].sort((a, b) => a.order - b.order);
+  }, [exercise.exercise_sets]);
   return (
     <Card className="w-full">
       <CardHeader className="flex flex-row justify-between w-full">
@@ -58,9 +61,9 @@ export default function ExerciseItem({
         </Button>
       </CardHeader>
       <CardContent>
-        {exercise.exercise_sets.map((set, index) => (
+        {sortedSets.map((set, index) => (
           <SetRow
-            key={index}
+            key={set.id}
             set={set}
             index={index}
             exerciseId={exercise.id}
