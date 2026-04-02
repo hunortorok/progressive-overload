@@ -25,8 +25,15 @@ export function workoutReducer(
           {
             id: crypto.randomUUID(),
             name: "",
+            order: state.workout_exercises.length,
             exercise_sets: [
-              { id: crypto.randomUUID(), reps: 0, weight: 0, unit: "Kg" },
+              {
+                id: crypto.randomUUID(),
+                reps: 0,
+                weight: 0,
+                unit: "Kg",
+                order: 0,
+              },
             ],
           },
         ],
@@ -49,7 +56,13 @@ export function workoutReducer(
                 ...ex,
                 exercise_sets: [
                   ...ex.exercise_sets,
-                  { id: crypto.randomUUID(), reps: 0, weight: 0, unit: "Kg" },
+                  {
+                    id: crypto.randomUUID(),
+                    reps: 0,
+                    weight: 0,
+                    unit: "Kg",
+                    order: ex.exercise_sets.length,
+                  },
                 ],
               }
             : ex,
@@ -72,21 +85,38 @@ export function workoutReducer(
         }),
       };
 
-    case "DELETE_EXERCISE":
+    case "DELETE_EXERCISE": {
+      const filtered = state.workout_exercises.filter(
+        (e) => e.id !== action.exerciseId,
+      );
+
       return {
         ...state,
-        workout_exercises: state.workout_exercises.filter(
-          (e) => e.id !== action.exerciseId,
-        ),
+        workout_exercises: filtered.map((e, i) => ({
+          ...e,
+          order: i,
+        })),
       };
+    }
 
     case "DELETE_SET":
       return {
         ...state,
-        workout_exercises: state.workout_exercises.map((ex) => ({
-          ...ex,
-          exercise_sets: ex.exercise_sets.filter((s) => s.id !== action.setId),
-        })),
+        workout_exercises: state.workout_exercises.map((ex) => {
+          if (ex.id !== action.exerciseId) return ex;
+
+          const filtered = ex.exercise_sets.filter(
+            (s) => s.id !== action.setId,
+          );
+
+          return {
+            ...ex,
+            exercise_sets: filtered.map((s, i) => ({
+              ...s,
+              order: i,
+            })),
+          };
+        }),
       };
 
     default:

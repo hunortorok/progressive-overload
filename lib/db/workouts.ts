@@ -78,45 +78,6 @@ export async function getWorkoutsPage(page: number = 1, pageSize: number = 10) {
   };
 }
 
-export async function saveWorkout(workoutId: string, state: WorkoutState) {
-  const { supabase } = await getAuthUser();
-
-  try {
-    // Upsert workout
-    await supabase
-      .from("workouts")
-      .upsert({ id: workoutId, name: state.name, date: state.date });
-
-    // Batch upsert exercises
-    const exercisesToUpsert = state.workout_exercises.map((ex) => ({
-      id: ex.id,
-      workout_id: workoutId,
-      name: ex.name,
-    }));
-
-    await supabase.from("workout_exercises").upsert(exercisesToUpsert);
-
-    // Batch upsert sets
-    const setsToUpsert = state.workout_exercises.flatMap((ex) =>
-      ex.exercise_sets.map((s) => ({
-        id: s.id,
-        exercise_id: ex.id,
-        reps: s.reps,
-        weight: s.weight,
-      })),
-    );
-
-    if (setsToUpsert.length > 0) {
-      await supabase.from("exercise_sets").upsert(setsToUpsert);
-    }
-
-    return { success: true };
-  } catch (error) {
-    console.error("Server autosave error:", error);
-    return { success: false, error };
-  }
-}
-
 export async function saveWorkoutMeta(workoutId: string, state: WorkoutState) {
   const { supabase } = await getAuthUser();
 
@@ -141,6 +102,7 @@ export async function saveWorkoutExercises(
     id: ex.id,
     workout_id: workoutId,
     name: ex.name,
+    order: ex.order,
   }));
 
   if (exercisesToUpsert.length > 0) {
@@ -156,6 +118,7 @@ export async function saveWorkoutExercises(
       exercise_id: ex.id,
       reps: s.reps,
       weight: s.weight,
+      order: s.order,
     })),
   );
 

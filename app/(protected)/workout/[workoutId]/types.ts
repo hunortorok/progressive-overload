@@ -1,20 +1,22 @@
-export type Set = {
+export type WorkoutState = {
+  name: string;
+  date: string;
+  workout_exercises: WorkoutExercise[];
+};
+
+export type ExerciseSet = {
   id: string;
   reps: number;
   weight: number;
   unit: "Kg" | "Lbs" | "Bodyweight";
+  order: number;
 };
 
-export type Exercise = {
+export type WorkoutExercise = {
   id: string;
   name: string;
-  exercise_sets: Set[];
-};
-
-export type WorkoutState = {
-  name: string;
-  date: string;
-  workout_exercises: Exercise[];
+  order: number;
+  exercise_sets: ExerciseSet[];
 };
 
 export type WorkoutAction =
