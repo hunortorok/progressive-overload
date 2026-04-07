@@ -8,7 +8,7 @@ export type ExerciseSet = {
   id: string;
   reps: number;
   weight: number;
-  unit: "Kg" | "Lbs" | "Bodyweight";
+  unit: "kg" | "lbs" | "bodyweight";
   order: number;
 };
 
