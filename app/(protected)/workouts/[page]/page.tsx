@@ -15,6 +15,8 @@ export default async function WorkoutsPage({
     pageSize,
   );
 
+  // TODO: URL doesn't update when navigating to next page
+
   return (
     <div className="space-y-4">
       <WorkoutList

@@ -15,7 +15,7 @@ export default function ProtectedLayout({
   return (
     <Suspense
       fallback={
-        <div>
+        <div className="w-full flex flex-row justify-center items-center py-20 gap-4 text-muted-foreground">
           <Spinner /> Loading...
         </div>
       }

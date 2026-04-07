@@ -43,7 +43,7 @@ export default function WorkoutForm({
                 id: set.id,
                 reps: set.reps,
                 weight: set.weight,
-                unit: set.unit || "Kg",
+                unit: set.unit || "kg",
                 order: set.order ?? j, // fallback if missing
               }),
             ),

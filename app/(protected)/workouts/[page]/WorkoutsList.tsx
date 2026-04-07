@@ -53,8 +53,8 @@ export const WorkoutList: FC<WorkoutListProps> = ({
 
   return (
     <div className="space-y-4  max-w-xl mx-auto">
-      {loading && <p className="text-muted-foreground">Loading...</p>}
-
+      // TODO: Add loading skeleton that doesn't cause layout shift when loading
+      new pages
       {workouts.map((workout) => (
         <Card
           key={workout.id}
@@ -77,7 +77,6 @@ export const WorkoutList: FC<WorkoutListProps> = ({
           <Separator />
         </Card>
       ))}
-
       <PaginationNav
         currentPage={currentPage}
         totalPages={totalPages}
