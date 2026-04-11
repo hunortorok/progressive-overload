@@ -53,8 +53,8 @@ export const WorkoutList: FC<WorkoutListProps> = ({
 
   return (
     <div className="space-y-4  max-w-xl mx-auto">
-      // TODO: Add loading skeleton that doesn't cause layout shift when loading
-      new pages
+      {/* TODO: Add loading skeleton that doesn't cause layout shift when loading
+      new pages */}
       {workouts.map((workout) => (
         <Card
           key={workout.id}
