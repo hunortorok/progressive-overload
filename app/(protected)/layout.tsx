@@ -1,10 +1,12 @@
 import { Spinner } from "@/components/ui/spinner";
 import { getUserOrRedirect } from "@/lib/auth/getUserOrRedirect";
 import { Suspense } from "react";
+import { TopNav } from "./TopNav";
+import { BottomNav } from "./BottomNav";
 
 async function AuthGuard({ children }: { children: React.ReactNode }) {
   await getUserOrRedirect();
-  return <>{children}</>;
+  return <div className="flex flex-col">{children}</div>;
 }
 
 export default function ProtectedLayout({
@@ -20,7 +22,11 @@ export default function ProtectedLayout({
         </div>
       }
     >
-      <AuthGuard>{children}</AuthGuard>
+      <AuthGuard>
+        <TopNav />
+        <section className="pb-20 w-full">{children}</section>
+        <BottomNav />
+      </AuthGuard>
     </Suspense>
   );
 }

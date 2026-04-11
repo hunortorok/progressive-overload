@@ -32,13 +32,13 @@ const chartData = [
 const chartConfig = {
   desktop: {
     label: "Desktop",
-    color: "hsl(var(--chart-1))",
+    color: "blue",
   },
 } satisfies ChartConfig;
 
 export function ChartLineDefault() {
   return (
-    <Card>
+    <Card className="w-full sm:w-1/2">
       <CardHeader>
         <CardTitle>Line Chart</CardTitle>
         <CardDescription>January - June 2024</CardDescription>

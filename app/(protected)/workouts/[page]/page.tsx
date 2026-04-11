@@ -1,4 +1,4 @@
-import { WorkoutList } from "./WorkoutsList";
+import { WorkoutsList } from "./WorkoutsList";
 import { getWorkoutsPageAction } from "@/lib/actions/getWorkoutsPageAction";
 
 export default async function WorkoutsPage({
@@ -18,8 +18,8 @@ export default async function WorkoutsPage({
   // TODO: URL doesn't update when navigating to next page
 
   return (
-    <div className="space-y-4">
-      <WorkoutList
+    <div className="flex flex-col items-center w-full">
+      <WorkoutsList
         initialWorkouts={workouts}
         initialPage={pageNum}
         totalPages={totalPages}
