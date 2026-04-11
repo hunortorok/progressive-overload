@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { FC, useState, useEffect } from "react";
+import { FC, useState } from "react";
 import { Edit } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { getWorkoutsPageAction } from "@/lib/actions/getWorkoutsPageAction";
-import { Pagination } from "@/components/ui/pagination";
 import { PaginationNav } from "./PaginationControls";
 
+// TODO: Impelement infinite scroll instead of pagination controls
+// TODO: Add loading skeleton that doesn't cause layout shift when loading new pages
+// TODO: Add "No workouts yet" state with a call to action to start a workout
+// TODO: Calling getWorkoutsPageAction in both the dashboard and workouts page causes duplicate data fetching
 interface Workout {
   id: string;
   name: string;
@@ -22,7 +25,7 @@ interface WorkoutListProps {
   pageSize: number;
 }
 
-export const WorkoutList: FC<WorkoutListProps> = ({
+export const WorkoutsList: FC<WorkoutListProps> = ({
   initialWorkouts,
   initialPage,
   totalPages,
@@ -52,7 +55,7 @@ export const WorkoutList: FC<WorkoutListProps> = ({
   };
 
   return (
-    <div className="space-y-4  max-w-xl mx-auto">
+    <div className="space-y-4 w-full sm:w-1/2">
       {/* TODO: Add loading skeleton that doesn't cause layout shift when loading
       new pages */}
       {workouts.map((workout) => (
@@ -60,7 +63,7 @@ export const WorkoutList: FC<WorkoutListProps> = ({
           key={workout.id}
           className="flex items-center justify-between p-4"
         >
-          <CardContent className="p-0 flex flex-col sm:flex-row sm:items-center sm:justify-between w-full">
+          <CardContent className="p-0 flex flex-row items-center justify-between w-full">
             <div className="flex flex-col sm:flex-row sm:gap-4">
               <span className="font-medium text-lg">{workout.name}</span>
               <span className="text-sm text-muted-foreground">
