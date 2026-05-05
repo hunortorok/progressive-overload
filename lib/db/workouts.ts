@@ -164,3 +164,55 @@ export async function deleteSet(setId: string) {
   if (error) console.error("Error deleting set:", error);
   else console.log("Set deleted");
 }
+
+export async function getExerciseDataPoints(exerciseName: string) {
+  const { supabase } = await getAuthUser();
+  const { data, error } = await supabase
+    .from("exercise_sets")
+    .select(
+      `
+    weight,
+    reps,
+    workout_exercises!inner (
+      workouts!inner (
+        date
+      ),
+      base_exercises!inner (
+        exercise_name
+      )
+    )
+  `,
+    )
+    .not("weight", "is", null)
+    .eq("workout_exercises.base_exercises.exercise_name", exerciseName);
+
+  if (error) {
+    console.error(error);
+    return [];
+  }
+
+  console.log("Data points for exercise", exerciseName, data);
+  return data || [];
+}
+
+export async function getUniqueExerciseNames() {
+  const { supabase } = await getAuthUser();
+  const { data, error } = await supabase
+    .from("base_exercises")
+    .select("exercise_name")
+    .order("exercise_name", { ascending: true });
+
+  if (error) {
+    console.error("Error fetching exercise names:", error);
+    return [];
+  }
+
+  // Extract names and deduplicate using a Set, preserving order
+  const uniqueNames = Array.from(
+    new Set(
+      (data ?? []).map((item: { exercise_name: string }) => item.exercise_name),
+    ),
+  );
+
+  return uniqueNames;
+}

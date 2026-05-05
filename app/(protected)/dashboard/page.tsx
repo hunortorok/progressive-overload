@@ -1,7 +1,6 @@
-import { ChartLineDefault } from "@/components/charts/ChartLineDefault";
-import StartWorkoutButton from "@/components/start-workout-button";
 import { WorkoutsList } from "@/app/(protected)/workouts/[page]/WorkoutsList";
 import { getWorkoutsPageAction } from "@/lib/actions/getWorkoutsPageAction";
+import ProgressChart from "@/components/charts/ChartLineDefault/ProgressChart";
 
 export default async function ProtectedPage() {
   const pageNum = 1;
@@ -13,7 +12,7 @@ export default async function ProtectedPage() {
   );
   return (
     <div className="flex flex-col items-center w-full">
-      <ChartLineDefault />
+      <ProgressChart exerciseName="Bench Press" />
       <WorkoutsList
         initialWorkouts={workouts}
         initialPage={pageNum}
